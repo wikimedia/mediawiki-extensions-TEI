@@ -146,7 +146,7 @@ ve.init.tei.TEIPageTarget.prototype.createSurface = function () {
  * @return {Promise<ve.ui.Surface>}
  */
 ve.init.tei.TEIPageTarget.prototype.generateSurface = function ( mode, content ) {
-	var self = this;
+	const self = this;
 
 	return ve.init.tei.teiContentConverter.getHtmlFromTei( content, true, this.pageTitle ).then( ( pageContent ) => self.generateSurfaceForContent( pageContent, mode ), ( error ) => {
 		self.emit( 'error', error );
@@ -161,7 +161,7 @@ ve.init.tei.TEIPageTarget.prototype.generateSurface = function ( mode, content )
  * @return {ve.ui.Surface}
  */
 ve.init.tei.TEIPageTarget.prototype.generateSurfaceForContent = function ( pageContent, mode ) {
-	var surface = this.addSurface(
+	const surface = this.addSurface(
 		this.constructor.static.createModelFromDom(
 			this.constructor.static.parseDocument( pageContent, mode ),
 			mode,
@@ -182,7 +182,7 @@ ve.init.tei.TEIPageTarget.prototype.generateSurfaceForContent = function ( pageC
  * @inheritdoc
  */
 ve.init.tei.TEIPageTarget.prototype.addSurface = function () {
-	var surface = ve.init.tei.TEIPageTarget.super.prototype.addSurface.apply( this, arguments );
+	const surface = ve.init.tei.TEIPageTarget.super.prototype.addSurface.apply( this, arguments );
 	this.$element.append( $( '<div>' ).addClass( 've-init-tei-target-surfaceWrapper' ).append( surface.$element ) );
 	surface.initialize();
 	return surface;
@@ -194,7 +194,7 @@ ve.init.tei.TEIPageTarget.prototype.addSurface = function () {
  * @return {Promise}
  */
 ve.init.tei.TEIPageTarget.prototype.saveSurface = function () {
-	var self = this, surface = this.getSurface();
+	const self = this, surface = this.getSurface();
 
 	switch ( surface.getMode() ) {
 		case 'visual':
@@ -216,7 +216,7 @@ ve.init.tei.TEIPageTarget.prototype.saveTeiContent = function ( pageContent ) {
 };
 
 ve.init.tei.TEIPageTarget.prototype.editSource = function () {
-	var self = this;
+	const self = this;
 
 	ve.init.tei.teiContentConverter.getTeiFromHtml(
 		this.getSurface().getHtml(), true, this.pageTitle
@@ -228,7 +228,7 @@ ve.init.tei.TEIPageTarget.prototype.editSource = function () {
 };
 
 ve.init.tei.TEIPageTarget.prototype.submit = function ( wikitext, params ) {
-	var key, $form = $( '<form>' ).attr( { method: 'post', enctype: 'multipart/form-data' } ).addClass( 'oo-ui-element-hidden' );
+	let key, $form = $( '<form>' ).attr( { method: 'post', enctype: 'multipart/form-data' } ).addClass( 'oo-ui-element-hidden' );
 	params = ve.extendObject( {
 		format: 'application/tei+xml',
 		model: 'tei',

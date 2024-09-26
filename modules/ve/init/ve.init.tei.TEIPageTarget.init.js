@@ -1,5 +1,5 @@
 $( () => {
-	var windowManager = null,
+	let windowManager = null,
 		editDialog = null,
 		isLoading = false,
 		$loading = null;
@@ -10,7 +10,7 @@ $( () => {
 	 * @license The MIT License (MIT); see LICENSE.txt
 	 */
 	function showLoading() {
-		var $content, windowHeight, clientTop, top, bottom, middle, progressBar;
+		let $content, windowHeight, clientTop, top, bottom, middle, progressBar;
 
 		if ( isLoading ) {
 			return;
@@ -48,7 +48,7 @@ $( () => {
 	}
 
 	function createEditDialog() {
-		var target = new ve.init.tei.TEIPageTarget( {
+		const target = new ve.init.tei.TEIPageTarget( {
 			pageTitle: mw.Title.newFromText( mw.config.get( 'wgPageName' ) ),
 			revId: mw.config.get( 'wgRevisionId' ),
 			lang: mw.config.get( 'wgPageContentLanguage' ),

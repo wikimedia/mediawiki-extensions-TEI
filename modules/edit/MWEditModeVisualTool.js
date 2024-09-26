@@ -19,7 +19,7 @@ mw.teiEditor.MWEditModeVisualTool.static.name = 'teiEditModeVisual';
  */
 mw.teiEditor.MWEditModeVisualTool.prototype.switch = function () {
 	// eslint-disable-next-line no-jquery/no-global-selector
-	var content = $( '#wpTextbox1' ).textSelection( 'getContents' );
+	const content = $( '#wpTextbox1' ).textSelection( 'getContents' );
 	mw.openVeTeiEditDialog( 'visual', content );
 };
 

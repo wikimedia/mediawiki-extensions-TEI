@@ -1,5 +1,5 @@
 $( () => {
-	var editMessage = mw.config.get( 'wgArticleId' ) > 0 ? 'edit' : 'create',
+	const editMessage = mw.config.get( 'wgArticleId' ) > 0 ? 'edit' : 'create',
 		// eslint-disable-next-line no-jquery/no-global-selector
 		$editSource = $( '#ca-edit' ),
 		$editLink = $( '<a>' ).text( mw.message( editMessage ).plain() ),

@@ -8,7 +8,7 @@
  * @cfg {jQuery} [$textarea] The <textarea> to edit
  */
 mw.teiEditor.Editor = function ( config ) {
-	var textarea = config.$textarea[ 0 ],
+	let textarea = config.$textarea[ 0 ],
 		dir = textarea.dir,
 		readOnly = textarea.readOnly,
 		codeMirror,
@@ -48,14 +48,14 @@ mw.teiEditor.Editor = function ( config ) {
 
 	function completeIfAfterLt( cm ) {
 		return completeAfter( cm, () => {
-			var cur = cm.getCursor();
+			const cur = cm.getCursor();
 			return cm.getRange( CodeMirror.Pos( cur.line, cur.ch - 1 ), cur ) === '<';
 		} );
 	}
 
 	function completeIfInTag( cm ) {
 		return completeAfter( cm, () => {
-			var tok = cm.getTokenAt( cm.getCursor() ),
+			const tok = cm.getTokenAt( cm.getCursor() ),
 				inner = CodeMirror.innerMode( cm.getMode(), tok.state ).state;
 			if ( tok.type === 'string' && ( !/['"]/.test( tok.string.charAt( tok.string.length - 1 ) ) || tok.string.length === 1 ) ) {
 				return false;
@@ -108,7 +108,7 @@ mw.teiEditor.Editor = function ( config ) {
 			return this;
 		},
 		getCaretPosition: function ( options ) {
-			var caretPos = codeMirror.doc.indexFromPos( codeMirror.doc.getCursor( true ) ),
+			const caretPos = codeMirror.doc.indexFromPos( codeMirror.doc.getCursor( true ) ),
 				endPos = codeMirror.doc.indexFromPos( codeMirror.doc.getCursor( false ) );
 			if ( options.startAndEnd ) {
 				return [ caretPos, endPos ];

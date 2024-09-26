@@ -9,7 +9,7 @@
  * @param {Object} [config] Configuration options
  */
 ve.init.tei.TeiPageEditDialog = function ( target, config ) {
-	var self = this;
+	const self = this;
 	this.target = target;
 
 	ve.init.tei.TeiPageEditDialog.super.call( this, config );
@@ -53,7 +53,7 @@ ve.init.tei.TeiPageEditDialog.prototype.initialize = function () {
  * @cfg {string} [mode] Edit mode
  */
 ve.init.tei.TeiPageEditDialog.prototype.getSetupProcess = function ( data ) {
-	var self = this;
+	const self = this;
 
 	return ve.init.tei.TeiPageEditDialog.super.prototype.getSetupProcess.call( this, data ).next( () => self.target.generateSurface( data.mode, data.content ) );
 };

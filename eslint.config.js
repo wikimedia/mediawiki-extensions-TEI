@@ -37,7 +37,7 @@ module.exports = defineConfig( [
 			}
 		},
 		rules: {
-			'no-var': 'off',
+			'prefer-const': 'warn',
 			'max-len': 'off',
 			'no-jquery/no-done-fail': 'warn'
 		}
