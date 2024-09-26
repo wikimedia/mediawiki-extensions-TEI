@@ -228,7 +228,7 @@ ve.init.tei.TEIPageTarget.prototype.editSource = function () {
 };
 
 ve.init.tei.TEIPageTarget.prototype.submit = function ( wikitext, params ) {
-	let key, $form = $( '<form>' ).attr( { method: 'post', enctype: 'multipart/form-data' } ).addClass( 'oo-ui-element-hidden' );
+	const $form = $( '<form>' ).attr( { method: 'post', enctype: 'multipart/form-data' } ).addClass( 'oo-ui-element-hidden' );
 	params = ve.extendObject( {
 		format: 'application/tei+xml',
 		model: 'tei',
@@ -238,7 +238,7 @@ ve.init.tei.TEIPageTarget.prototype.submit = function ( wikitext, params ) {
 		wpUnicodeCheck: 'ℳ𝒲♥𝓊𝓃𝒾𝒸ℴ𝒹ℯ',
 		wpUltimateParam: true
 	}, params );
-	for ( key in params ) {
+	for ( const key in params ) {
 		$form.append( $( '<input>' ).attr( { type: 'hidden', name: key, value: params[ key ] } ) );
 	}
 	$form.attr( 'action', mw.util.getUrl( this.pageTitle.toString(), {

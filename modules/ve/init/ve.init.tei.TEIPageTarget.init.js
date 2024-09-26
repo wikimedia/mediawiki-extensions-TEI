@@ -10,8 +10,6 @@ $( () => {
 	 * @license The MIT License (MIT); see LICENSE.txt
 	 */
 	function showLoading() {
-		let $content, windowHeight, clientTop, top, bottom, middle, progressBar;
-
 		if ( isLoading ) {
 			return;
 		}
@@ -20,20 +18,20 @@ $( () => {
 
 		$( document.documentElement ).addClass( 've-tei-loading' );
 		if ( !$loading ) {
-			progressBar = new OO.ui.ProgressBarWidget();
+			const progressBar = new OO.ui.ProgressBarWidget();
 			$loading = $( '<div>' )
 				.addClass( 've-init-mw-teiPageTarget-loading-overlay' )
 				.append( progressBar.$element );
 		}
 
 		// eslint-disable-next-line no-jquery/no-global-selector
-		$content = $( '#content' );
+		const $content = $( '#content' );
 		// Center within visible part of the target
-		windowHeight = window.innerHeight;
-		clientTop = $content[ 0 ].offsetTop - window.pageYOffset;
-		top = Math.max( clientTop, 0 );
-		bottom = Math.min( clientTop + $content[ 0 ].offsetHeight, windowHeight );
-		middle = ( bottom - top ) / 2;
+		const windowHeight = window.innerHeight;
+		const clientTop = $content[ 0 ].offsetTop - window.pageYOffset;
+		const top = Math.max( clientTop, 0 );
+		const bottom = Math.min( clientTop + $content[ 0 ].offsetHeight, windowHeight );
+		const middle = ( bottom - top ) / 2;
 		$loading.css( 'top', middle + Math.max( -clientTop, 0 ) );
 
 		$content.prepend( $loading );

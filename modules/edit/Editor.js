@@ -8,10 +8,9 @@
  * @cfg {jQuery} [$textarea] The <textarea> to edit
  */
 mw.teiEditor.Editor = function ( config ) {
-	let textarea = config.$textarea[ 0 ],
+	const textarea = config.$textarea[ 0 ],
 		dir = textarea.dir,
 		readOnly = textarea.readOnly,
-		codeMirror,
 		toolGroupFactory = new OO.ui.ToolGroupFactory(),
 		toolbar = new OO.ui.Toolbar( mw.teiEditor.toolFactory, toolGroupFactory, {
 			actions: true
@@ -65,7 +64,7 @@ mw.teiEditor.Editor = function ( config ) {
 	}
 
 	// CodeMirror itself
-	codeMirror = CodeMirror.fromTextArea( textarea, {
+	const codeMirror = CodeMirror.fromTextArea( textarea, {
 		mode: 'xml',
 		lineNumbers: true,
 		direction: dir,
