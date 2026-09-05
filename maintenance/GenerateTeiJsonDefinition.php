@@ -6,7 +6,6 @@ use DOMDocument;
 use DOMElement;
 use DOMXPath;
 use Maintenance;
-use MediaWiki\MediaWikiServices;
 
 $basePath = getenv( 'MW_INSTALL_PATH' ) !== false
 	? getenv( 'MW_INSTALL_PATH' )
@@ -424,7 +423,7 @@ class GenerateTeiJsonDefinition extends Maintenance {
 
 	protected function loadP5FullDefinition() {
 		$proxy = $this->getConfig()->get( 'HTTPProxy' );
-		$client = MediaWikiServices::getInstance()->getHttpRequestFactory()->createMultiClient( [
+		$client = $this->getServiceContainer()->getHttpRequestFactory()->createMultiClient( [
 			'proxy' => $proxy
 		] );
 
