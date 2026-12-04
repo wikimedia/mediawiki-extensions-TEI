@@ -4,6 +4,7 @@
 		"stylelint-config-wikimedia/mediawiki"
 	],
 	"rules": {
-		"selector-class-pattern": "^(ext|mw|oo-ui|cdx|client|skin|ve|tei)-|CodeMirror-?"
+		"selector-class-pattern": "^(ext|mw|oo-ui|cdx|client|skin|ve|tei)-|CodeMirror-?",
+		"wikimedia/selector-class-prefix": null
 	}
 }
