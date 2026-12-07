@@ -5,7 +5,7 @@ invalid node
 !! wikitext
 <text xmlns="http://www.tei-c.org/ns/1.0">
 	<body>
-		&lt;x-foo xmlns="http://www.w3.org/1999/xhtml"&gt;&lt;/x-foo&gt;
+		&lt;x-foo&gt;&lt;/x-foo&gt;
 	</body>
 </text>
 !! html/php

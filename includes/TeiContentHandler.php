@@ -83,7 +83,7 @@ class TeiContentHandler extends TextContentHandler {
 		'@phan-var TeiContent $content';
 		$status = $content->getDOMDocumentStatus();
 		if ( !$status->isOK() ) {
-			$output->setText( Html::rawElement(
+			$output->setContentHolderText( Html::rawElement(
 				'div', [ 'class' => 'error' ], Status::wrap( $status )->getHTML()
 			) );
 			return;
@@ -93,7 +93,7 @@ class TeiContentHandler extends TextContentHandler {
 		$conversion = $converter->convert( $status->getValue(),
 			Title::castFromPageReference( $cpoParams->getPage() ) );
 
-		$output->setText( Html::rawElement(
+		$output->setContentHolderText( Html::rawElement(
 			'div', [ 'class' => 'mw-parser-output' ], $conversion->getHtml()
 		) );
 		foreach ( $conversion->getWarnings() as $warningArgs ) {

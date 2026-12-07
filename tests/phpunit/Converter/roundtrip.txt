@@ -475,7 +475,7 @@ LaTeX <formula>
 !! wikitext
 <p xmlns="http://www.tei-c.org/ns/1.0"><formula notation="tex">C</formula></p>
 !! html/php
-<p data-tei-tag="p"><span data-tei-tag="formula" data-tei-notation="tex" data-tei-content="C"><math class="mwe-math-element"><mrow data-mjx-texclass="ORD"><mstyle displaystyle="true" scriptlevel="0"><mi>C</mi></mstyle></mrow></math></span></p>
+<p data-tei-tag="p"><span data-tei-tag="formula" data-tei-notation="tex" data-tei-content="C"><math class="mwe-math-element mwe-math-element-inline mathjax_ignore"><mrow data-mjx-texclass="ORD"><mstyle displaystyle="true" scriptlevel="0"><mi>C</mi></mstyle></mrow></math></span></p>
 !!end
 
 !! test
@@ -487,7 +487,7 @@ LaTeX <formula>
 </figure>
 !! html/php
 <figure data-tei-tag="figure">
-	<img data-tei-tag="graphic" data-tei-url="FooBar.jpg" src="http://example.com/file/FooBar.jpg" decoding="async" width="100" height="100">
+	<img data-tei-tag="graphic" data-tei-url="FooBar.jpg" src="http://example.com/file/FooBar.jpg" decoding="async" loading="lazy" width="100" height="100">
 	<figcaption data-tei-tag="figDesc">Foo</figcaption>
 </figure>
 !!end

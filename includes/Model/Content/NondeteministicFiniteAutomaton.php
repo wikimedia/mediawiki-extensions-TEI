@@ -19,6 +19,8 @@ namespace MediaWiki\Extension\Tei\Model\Content;
 class NondeteministicFiniteAutomaton {
 	const INITIAL_STATE = 0;
 	const ACCEPTING_STATE = 1;
+	/** Label of epsilon transitions. No element or text node has this label. */
+	private const EPSILON = '';
 
 	/**
 	 * @var int[][][] from state => label => to states
@@ -59,7 +61,7 @@ class NondeteministicFiniteAutomaton {
 	 * @param int $to
 	 */
 	public function addEpsilonTransition( $from, $to ) {
-		$this->transitionsTable[$from][null][] = $to;
+		$this->transitionsTable[$from][self::EPSILON][] = $to;
 	}
 
 	/**
@@ -91,13 +93,11 @@ class NondeteministicFiniteAutomaton {
 	private function extendArrayWithEpsilonTransitionsFrom( array &$states, $start ) {
 		if (
 			!array_key_exists( $start, $this->transitionsTable ) ||
-			// @phan-suppress-next-line PhanTypeMismatchArgumentInternalProbablyReal
-			!array_key_exists( null, $this->transitionsTable[$start] )
+			!array_key_exists( self::EPSILON, $this->transitionsTable[$start] )
 		) {
 			return;
 		}
-		// @phan-suppress-next-line PhanTypeMismatchDimFetchNullable
-		foreach ( $this->transitionsTable[$start][null] as $additionalState ) {
+		foreach ( $this->transitionsTable[$start][self::EPSILON] as $additionalState ) {
 			if ( !in_array( $additionalState, $states ) ) {
 				$states[] = $additionalState;
 				$this->extendArrayWithEpsilonTransitionsFrom( $states, $additionalState );
@@ -122,7 +122,7 @@ class NondeteministicFiniteAutomaton {
 	 */
 	private function transitionsLabelsFromState( $state ) {
 		return array_filter( array_keys( $this->transitionsTable[$state] ), static function ( $label ) {
-			return $label != null;
+			return $label !== self::EPSILON;
 		} );
 	}
 

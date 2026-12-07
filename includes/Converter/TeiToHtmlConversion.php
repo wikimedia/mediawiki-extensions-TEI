@@ -5,6 +5,7 @@ namespace MediaWiki\Extension\Tei\Converter;
 use DOMComment;
 use DOMDocument;
 use DOMElement;
+use DOMImplementation;
 use DOMNode;
 use DOMText;
 use File;
@@ -13,8 +14,12 @@ use MediaWiki\MediaWikiServices;
 use MediaWiki\Title\Title;
 use Message;
 use Sanitizer;
+use Wikimedia\RemexHtml\DOM\DOMBuilder;
 use Wikimedia\RemexHtml\HTMLData;
 use Wikimedia\RemexHtml\Serializer\HtmlFormatter;
+use Wikimedia\RemexHtml\Tokenizer\Tokenizer;
+use Wikimedia\RemexHtml\TreeBuilder\Dispatcher;
+use Wikimedia\RemexHtml\TreeBuilder\TreeBuilder;
 
 /**
  * @license GPL-2.0-or-later
@@ -442,13 +447,13 @@ class TeiToHtmlConversion {
 
 		Linker::processResponsiveImages( $file, $thumbnail, $parameters );
 
-		$dom = new DOMDocument();
-		$dom->loadXML( $thumbnail->toHtml() );
-		$img = $dom->documentElement;
-		if ( strcasecmp( $img->nodeName, 'img' ) !== 0 ) {
-			// Images are wrapped in a span now
-			$img = $img->firstChild;
-		}
+		$domBuilder = new DOMBuilder( [ 'domImplementationClass' => DOMImplementation::class ] );
+		( new Tokenizer(
+			new Dispatcher( new TreeBuilder( $domBuilder ) ), $thumbnail->toHtml(), []
+		) )->execute();
+		$thumbnailDocument = $domBuilder->getFragment();
+		'@phan-var DOMDocument $thumbnailDocument';
+		$img = $thumbnailDocument->getElementsByTagName( 'img' )->item( 0 );
 		if ( $img ) {
 			/** @var DOMNode $attribute */
 			foreach ( $img->attributes as $attribute ) {

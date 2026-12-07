@@ -3,6 +3,7 @@
 namespace MediaWiki\Extension\Tei;
 
 use DOMDocument;
+use DOMImplementation;
 use LibXMLError;
 use StatusValue;
 use Wikimedia\RemexHtml\DOM\DOMBuilder;
@@ -57,11 +58,14 @@ class DOMDocumentFactory {
 	public function buildFromHTMLString( $html ) {
 		$status = StatusValue::newGood();
 
-		$domBuilder = new DOMBuilder( [ 'errorCallback' => static function ( $error, $pos ) use ( $status ) {
-			if ( !in_array( $error, self::$skippedRemexErrorMessages ) ) {
-				$status->error( 'tei-remex-error-message', $error, $pos );
-			}
-		} ] );
+		$domBuilder = new DOMBuilder( [
+			'domImplementationClass' => DOMImplementation::class,
+			'errorCallback' => static function ( $error, $pos ) use ( $status ) {
+				if ( !in_array( $error, self::$skippedRemexErrorMessages ) ) {
+					$status->error( 'tei-remex-error-message', $error, $pos );
+				}
+			},
+		] );
 
 		( new Tokenizer( new Dispatcher( new TreeBuilder( $domBuilder ) ), $html, [] ) )->execute();
 		$document = $domBuilder->getFragment();
